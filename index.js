@@ -139,7 +139,7 @@ if (platform === "win32") {
   packageManagerCommand = packageManagerCommand + ".cmd";
 }
 
-const childProcess = spawn(packageManagerCommand, options, { shell: true, stdio: "inherit"});
+const childProcess = spawn(`${packageManagerCommand} ${options.join(' ')}`, { shell: true, stdio: "inherit"});
 
 /**
  * Finish the execution
